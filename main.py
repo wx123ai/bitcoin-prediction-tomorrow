@@ -24,6 +24,11 @@ def main() -> int:
     if not 1 <= len(FORECAST) <= 280 or not FORECAST.strip():
         print("forecast must be 1-280 characters", file=sys.stderr)
         return 1
+    # The forecast must name its target close and its invalidation level.
+    if "$46,200" not in FORECAST or "$41,500" not in FORECAST:
+        print("forecast must name its target close and invalidation level",
+              file=sys.stderr)
+        return 1
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "entry.txt"
